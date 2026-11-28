@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإرشاد الأكاديمي التفاعلية - قسم تكنولوجيا التعليم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #0f172a;
+      --navy-main: #1e3a8a;
+      --blue-primary: #0284c7;
+      --blue-light: #e0f2fe;
+      --purple-special: #7c3aed;
+      --purple-light: #ede9fe;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --green-signal: #16a34a;
+      --green-bg: #dcfce7;
+      --yellow-signal: #d97706;
+      --yellow-bg: #fef3c7;
+      --red-signal: #dc2626;
+      --red-bg: #fee2e2;
+      --footer-height: 56px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: calc(var(--footer-height) + 24px);
+      line-height: 1.6;
+    }
+
+    /* Persistent Academic Footer */
+    .persistent-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      min-height: var(--footer-height);
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25);
+      border-top: 2px solid #38bdf8;
+      text-align: center;
+    }
+
+    .persistent-footer span.sep {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .persistent-footer strong {
+      color: #bae6fd;
+    }
+
+    /* Screen 1: Login / Onboarding */
+    .login-screen {
+      min-height: calc(100vh - var(--footer-height));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top right, #dbeafe 0%, #f1f5f9 55%, #e2e8f0 100%);
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+      border: 1px solid var(--border-color);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .uni-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--navy-main);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .login-header h1 {
+      font-size: 1.55rem;
+      color: var(--navy-dark);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy-dark);
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      background: #f8fafc;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+    }
+
+    .track-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .track-option {
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+      background: #f8fafc;
+    }
+
+    .track-option:hover {
+      border-color: #94a3b8;
+    }
+
+    .track-option.active-general {
+      border-color: var(--blue-primary);
+      background: var(--blue-light);
+      color: var(--navy-main);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.15);
+    }
+
+    .track-option.active-special {
+      border-color: var(--purple-special);
+      background: var(--purple-light);
+      color: #4c1d95;
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.18);
+    }
+
+    .track-option .track-title {
+      font-weight: 800;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .track-option .track-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .btn-enter {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-main), var(--blue-primary));
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-enter:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(2, 132, 199, 0.28);
+    }
+
+    /* Screen 2: Main Dashboard */
+    .dashboard-wrapper {
+      display: none;
+    }
+
+    /* Top Navbar */
+    .top-bar {
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .brand-title h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .brand-title span {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* Top-left Welcome Area */
+    .welcome-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: auto;
+    }
+
+    .welcome-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .track-badge-top {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .track-badge-top.general {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .track-badge-top.special {
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    .btn-switch-user {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-switch-user:hover {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      margin: 20px auto;
+      padding: 0 18px;
+    }
+
+    /* Navigation Tabs (Levels + Calculator) */
+    .nav-ribbon {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .levels-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .level-btn {
+      padding: 9px 18px;
+      border: 1.5px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-main);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .level-btn:hover {
+      border-color: var(--blue-primary);
+    }
+
+    .level-btn.active {
+      background: var(--navy-main);
+      color: #fff;
+      border-color: var(--navy-main);
+    }
+
+    .calc-tab-btn {
+      padding: 9px 18px;
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calc-tab-btn.active-calc {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    }
+
+    .semesters-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .semester-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sem-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sem-btn.active {
+      background: var(--blue-primary);
+      color: #fff;
+      border-color: var(--blue-primary);
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      min-width: 210px;
+    }
+
+    .special-filter-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--purple-special);
+      background: var(--purple-light);
+      color: #5b21b6;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .special-filter-btn.active {
+      background: var(--purple-special);
+      color: #fff;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--blue-primary);
+    }
+
+    .kpi-card.special-kpi::before {
+      background: var(--purple-special);
+    }
+
+    .kpi-card.green-kpi::before {
+      background: var(--green-signal);
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Progress Bars Section */
+    .progress-panel {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px 20px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #16a34a);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Courses Table */
+    .panel-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .panel-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title-bar h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px 10px;
+      text-align: right;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    tr.special-row {
+      background-color: #faf5ff;
+    }
+
+    tr.special-row td:first-child {
+      border-right: 4px solid var(--purple-special);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-req { background: #e0f2fe; color: #0369a1; }
+    .badge-elec { background: #fef3c7; color: #b45309; }
+    .badge-uni { background: #f1f5f9; color: #475569; }
+    .badge-special { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
+
+    /* Signal Dots */
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .signal-green { background: var(--green-bg); color: var(--green-signal); }
+    .signal-yellow { background: var(--yellow-bg); color: var(--yellow-signal); }
+    .signal-red { background: var(--red-bg); color: var(--red-signal); }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-green { background: var(--green-signal); }
+    .dot-yellow { background: var(--yellow-signal); }
+    .dot-red { background: var(--red-signal); }
+
+    .check-pass {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--green-signal);
+    }
+
+    /* GPA & Carryover Calculator View */
+    .calc-section {
+      display: none;
+    }
+
+    .calc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .btn-action {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-blue { background: var(--blue-primary); color: #fff; }
+    .btn-blue:hover { background: #0369a1; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border-color); color: var(--text-main); }
+    .btn-danger-sm {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-course-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .add-course-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .level-gpa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .level-gpa-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .level-gpa-box h4 {
+      font-size: 0.9rem;
+      color: var(--navy-main);
+      margin-bottom: 4px;
+    }
+
+    .level-gpa-box .val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .annual-box {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 2px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .annual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      align-items: end;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <span class="uni-badge">كلية التربية النوعية – جامعة عين شمس</span>
+        <h1>لوحة الإرشاد الأكاديمي التفاعلية</h1>
+        <p>قسم تكنولوجيا التعليم – دليل الساعات المعتمدة 2024 / 2025</p>
+      </div>
+
+      <div class="form-group">
+        <label for="studentNameInput">الاسم الرباعي للطالب</label>
+        <input type="text" id="studentNameInput" class="form-control" placeholder="اكتب اسمك الرباعي هنا..." />
+      </div>
+
+      <div class="form-group">
+        <label for="studentLevelSelect">المستوى الدراسي الحالي</label>
+        <select id="studentLevelSelect" class="form-control">
+          <option value="1">المستوى الأول</option>
+          <option value="2">المستوى الثاني</option>
+          <option value="3" selected>المستوى الثالث</option>
+          <option value="4">المستوى الرابع</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>اختر المسار / البرنامج الدراسي</label>
+        <div class="track-selector">
+          <div id="optGeneral" class="track-option active-general" onclick="selectTrack('general')">
+            <span class="track-title">برنامج عام (ET)</span>
+            <span class="track-sub">إجمالي التخرج: 146 ساعة معتمدة</span>
+          </div>
+          <div id="optSpecial" class="track-option" onclick="selectTrack('special')">
+            <span class="track-title">تربية خاصة (ETS)</span>
+            <span class="track-sub">ذوي الاحتياجات الخاصة: 150 ساعة</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-enter" onclick="enterDashboard()">دخول إلى لوحة الإرشاد الأكاديمي</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: MAIN DASHBOARD -->
+  <div id="dashboardWrapper" class="dashboard-wrapper">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-area">
+        <div class="brand-icon">ET</div>
+        <div class="brand-title">
+          <h2>الإرشاد الأكاديمي – تكنولوجيا التعليم</h2>
+          <span>كلية التربية النوعية – جامعة عين شمس</span>
+        </div>
+      </div>
+
+      <!-- Top-Left Welcome Area -->
+      <div class="welcome-area">
+        <div id="welcomeUserText" class="welcome-pill">أهلاً، طالب تكنولوجيا التعليم</div>
+        <span id="topTrackBadge" class="track-badge-top general">برنامج عام (146 ساعة)</span>
+        <button class="btn-switch-user" onclick="backToLogin()">تغيير البيانات</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Navigation Ribbon -->
+      <div class="nav-ribbon">
+        <div class="levels-row">
+          <div class="level-tabs" id="levelTabs">
+            <button class="level-btn" data-level="1" onclick="switchLevel(1)">المستوى الأول</button>
+            <button class="level-btn" data-level="2" onclick="switchLevel(2)">المستوى الثاني</button>
+            <button class="level-btn" data-level="3" onclick="switchLevel(3)">المستوى الثالث</button>
+            <button class="level-btn" data-level="4" onclick="switchLevel(4)">المستوى الرابع</button>
+          </div>
+          <button id="btnOpenCalc" class="calc-tab-btn" onclick="toggleCalcView()">
+            🧮 حاسبة الـ GPA ومواد الباقي والمعدل السنوي
+          </button>
+        </div>
+
+        <div class="semesters-row" id="semesterControlsRow">
+          <div class="semester-pills">
+            <button class="sem-btn active" data-sem="1" onclick="switchSemester(1)">الفصل الدراسي الأول (الخريف)</button>
+            <button class="sem-btn" data-sem="2" onclick="switchSemester(2)">الفصل الدراسي الثاني (الربيع)</button>
+          </div>
+
+          <div class="filter-controls">
+            <input type="text" id="courseSearchInput" class="search-input" placeholder="ابحث بكود أو اسم المقرر..." oninput="renderCoursesTable()" />
+            <button id="btnFilterSpecialOnly" class="special-filter-btn" style="display:none;" onclick="toggleSpecialOnly()">
+              ⭐ تمييز مقررات التربية الخاصة فقط
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي ساعات التخرج المطلوبة</div>
+          <div class="kpi-value" id="kpiGradHours">146 ساعة</div>
+          <div class="kpi-sub" id="kpiTrackSub">البرنامج العام لتكنولوجيا التعليم</div>
+        </div>
+        <div class="kpi-card green-kpi">
+          <div class="kpi-label">الساعات المنجزة (المعلم عليها)</div>
+          <div class="kpi-value" id="kpiCompletedHours">0 ساعة</div>
+          <div class="kpi-sub" id="kpiRemainingHours">المتبقي للتخرج: 146 ساعة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ساعات الفصل المعروض</div>
+          <div class="kpi-value" id="kpiSemHours">18 ساعة</div>
+          <div class="kpi-sub">العبء الدراسي: 12 إلى 20 ساعة</div>
+        </div>
+        <div class="kpi-card special-kpi">
+          <div class="kpi-label">حالة الإشارة الأكاديمية</div>
+          <div class="kpi-value" id="kpiSignalStatus" style="font-size:1.1rem; margin-top:8px;">
+            <span class="signal-pill signal-green"><span class="dot dot-green"></span> مسار منتظم</span>
+          </div>
+          <div class="kpi-sub">حد المراقبة الأكاديمية: GPA &lt; 2.0</div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="progress-panel">
+        <div class="progress-header">
+          <h3>مؤشر التقدم نحو التخرج واستيفاء الساعات المعتمدة</h3>
+          <span id="progressPercentText" style="font-weight:800; color:var(--blue-primary);">0% (0 / 146 ساعة)</span>
+        </div>
+        <div class="progress-track">
+          <div id="overallProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- VIEW A: COURSES & PREREQUISITES TABLE -->
+      <div id="coursesView" class="panel-card">
+        <div class="panel-title-bar">
+          <h3 id="coursesTableTitle">مقررات المستوى الثالث – الفصل الدراسي الأول</h3>
+          <span style="font-size:0.84rem; color:var(--text-muted);">علّم على المقررات التي اجتزتها لفتح المتطلبات السابقة وحساب الساعات تلقائياً</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:55px;">اجتياز</th>
+                <th>كود المقرر</th>
+                <th>اسم المقرر</th>
+                <th>التصنيف</th>
+                <th>الساعات</th>
+                <th>المتطلب السابق</th>
+                <th>الإشارة اللونية</th>
+              </tr>
+            </thead>
+            <tbody id="coursesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VIEW B: GPA, CARRYOVER & ANNUAL CALCULATOR -->
+      <div id="calcView" class="panel-card calc-section">
+        <div class="panel-title-bar">
+          <h3>حاسبة المعدل الفصلي والتراكمي ومواد الباقي (وفق لائحة الكلية)</h3>
+          <button class="btn-action btn-outline" onclick="toggleCalcView()">العودة لجدول المقررات</button>
+        </div>
+
+        <!-- Quick Load & Carryover Toolbar -->
+        <div class="calc-toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn-action btn-blue" onclick="loadCurrentTermIntoCalc()">
+              📥 تحميل مقررات الترم المعروض كاملة
+            </button>
+            <button class="btn-action btn-outline" onclick="clearCalcRows()">
+              🗑️ تفريغ الجدول
+            </button>
+          </div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">
+            مقررات متطلبات الجامعة (UG) تُحسب <strong>اجتياز (بدون ساعات)</strong> ولا تدخل في قسمة الـ GPA.
+          </div>
+        </div>
+
+        <!-- Add Course from Catalog (Including Carryover / الباقي) -->
+        <div class="add-course-bar">
+          <div>
+            <input list="catalogDatalist" id="catalogSearchInput" class="form-control" placeholder="اكتب اسم أو كود مقرر لإضافته (مثل: اللغة الإنجليزية أو ET 1.2)..." />
+            <datalist id="catalogDatalist"></datalist>
+          </div>
+          <div>
+            <select id="isCarryoverSelect" class="form-control">
+              <option value="normal">مقرر عادي</option>
+              <option value="carryover">مادة باقي (من مستوى سابق)</option>
+            </select>
+          </div>
+          <button class="btn-action btn-amber" onclick="addCourseFromCatalog()">+ إضافة المقرر</button>
+          <button class="btn-action btn-outline" onclick="addCustomEmptyRow()">+ مقرر يدوي</button>
+        </div>
+
+        <!-- Calculator Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>المستوى</th>
+                <th>كود واسم المقرر</th>
+                <th>الحالة</th>
+                <th>الساعات</th>
+                <th>التقدير / النسبة</th>
+                <th>نقاط التقدير</th>
+                <th>النقاط النوعية</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="calcTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Semester Summary & Color Signal -->
+        <div style="margin-top:18px; padding:16px; background:#f8fafc; border-radius:12px; border:1px solid var(--border-color); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+          <div>
+            <span style="color:var(--text-muted); font-size:0.85rem;">الساعات المحتسبة في المعدل:</span>
+            <strong id="calcTotalCredits" style="font-size:1.15rem; margin-right:6px;">0</strong>
+            <span style="margin:0 10px; color:#cbd5e1;">|</span>
+            <span style="color:var(--text-muted); font-size:0.85rem;">مجموع النقاط النوعية:</span>
+            <strong id="calcTotalPoints" style="font-size:1.15rem; margin-right:6px;">0.00</strong>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <div>
+              <span style="font-size:0.9rem; font-weight:700;">المعدل الفصلي (GPA):</span>
+              <span id="calcSemGpaValue" style="font-size:1.6rem; font-weight:800; color:var(--navy-main); margin-right:6px;">0.00</span>
+            </div>
+            <div id="calcGpaSignalBadge"></div>
+          </div>
+        </div>
+
+        <!-- GPA Per Level Breakdown -->
+        <h4 style="margin-top:20px; font-weight:800; color:var(--navy-dark);">توزيع الـ GPA حسب كل مستوى / سنة دراسية (للمقررات المدخلة):</h4>
+        <div class="level-gpa-grid">
+          <div class="level-gpa-box">
+            <h4>GPA المستوى الأول (سنة أولى)</h4>
+            <div class="val" id="gpaLevel1">--</div>
+            <small id="hrsLevel1" style="color:var(--text-muted);">0 ساعات</small>
+          </div>
+          <div class="level-gpa-box">
+            <h4>GPA المستوى الثاني (سنة تانية)</h4>
+            <div class="val" id="gpaLevel2">--</div>
+            <small id="hrsLevel2" style="color:var(--text-muted);">0 ساعات</small>
+          </div>
+          <div class="level-gpa-box">
+            <h4>GPA المستوى الثالث (سنة تالتة)</h4>
+            <div class="val" id="gpaLevel3">--</div>
+            <small id="hrsLevel3" style="color:var(--text-muted);">0 ساعات</small>
+          </div>
+          <div class="level-gpa-box">
+            <h4>GPA المستوى الرابع (سنة رابعة)</h4>
+            <div class="val" id="gpaLevel4">--</div>
+            <small id="hrsLevel4" style="color:var(--text-muted);">0 ساعات</small>
+          </div>
+        </div>
+
+        <!-- Annual / Cumulative GPA (Term 1 + Term 2) -->
+        <div class="annual-box">
+          <h4 style="font-weight:800; color:var(--navy-main); font-size:1.05rem;">
+            📊 حساب المعدل السنوي النهائي / التراكمي (دمج الترم الأول + الترم الثاني)
+          </h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">
+            المعادلة وفق المادة (11): مجموع (معدل كل فصل × ساعاته المعتمدة) ÷ مجموع الساعات المعتمدة الكلي
+          </p>
+          <div class="annual-grid">
+            <div>
+              <label style="font-size:0.84rem; font-weight:700;">معدل الترم الأول (GPA 1)</label>
+              <input type="number" step="0.01" min="0" max="4" id="t1GpaInput" class="form-control" placeholder="مثال: 3.15" oninput="calculateAnnualCgpa()" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:700;">ساعات الترم الأول</label>
+              <input type="number" min="0" max="30" id="t1HrsInput" class="form-control" placeholder="مثال: 18" oninput="calculateAnnualCgpa()" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:700;">معدل الترم الثاني (GPA 2)</label>
+              <input type="number" step="0.01" min="0" max="4" id="t2GpaInput" class="form-control" placeholder="مثال: 3.30" oninput="calculateAnnualCgpa()" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:700;">ساعات الترم الثاني</label>
+              <input type="number" min="0" max="30" id="t2HrsInput" class="form-control" placeholder="مثال: 17" oninput="calculateAnnualCgpa()" />
+            </div>
+            <div>
+              <button class="btn-action btn-blue" style="width:100%;" onclick="fillCurrentGpaIntoTerm2()">
+                استخدام نتيجة الجدول كـ ترم 2
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #93c5fd; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span style="font-weight:700;">إجمالي ساعات السنة:</span>
+              <strong id="annualTotalHrs" style="margin-right:6px;">0</strong> ساعة
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span style="font-weight:800; color:var(--navy-dark);">المعدل السنوي / التراكمي النهائي (CGPA):</span>
+              <span id="annualCgpaResult" style="font-size:1.6rem; font-weight:800; color:var(--green-signal);">0.00</span>
+              <span id="annualSignalBadge"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSISTENT ACADEMIC FOOTER (VISIBLE ON ALL SCREENS) -->
+  <footer class="persistent-footer">
+    <span>إعداد الطالب: <strong>فادي ممدوح سيدهم</strong></span>
+    <span class="sep">|</span>
+    <span>قسم: <strong>تكنولوجيا التعليم</strong></span>
+    <span class="sep">|</span>
+    <span>مقرر: <strong>التعليم الإلكتروني</strong></span>
+    <span class="sep">|</span>
+    <span>تحت إشراف: <strong>دكتور محمد حمدي</strong></span>
+  </footer>
+
+  <script>
+    // Complete Curriculum Database from Academic Advising Guide 2024/2025
+    const COURSES_DB = [
+      // LEVEL 1 - SEMESTER 1 (Fall)
+      { code: "UG 1.1", name: "اللغة الإنجليزية", level: 1, sem: 1, credits: 0, passOnly: true, type: "uni", prereq: "", track: "both" },
+      { code: "EDU 1.1", name: "مدخل إلى العلوم التربوية", level: 1, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "EDU 1.2", name: "المناهج وتنظيماتها", level: 1, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "SP 1.1", name: "مدخل إلى التربية الخاصة", level: 1, sem: 1, credits: 1, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 1.2", name: "إعاقات بسيطة", level: 1, sem: 1, credits: 1, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 1.1", name: "مدخل إلى تكنولوجيا التعليم", level: 1, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 1.2", name: "مقدمة الحاسبات والإنترنت", level: 1, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 1.3", name: "رياضيات ومنطق الحاسبات", level: 1, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 1.4", name: "علوم المكتبات الرقمية 1", level: 1, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 1.5", name: "تقنيات الرسومات التعليمية", level: 1, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ETE 1.1", name: "تطبيقات الحاسب المكتبية (اختياري)", level: 1, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 1.2", name: "تقنيات إنتاج النماذج والعينات التعليمية (اختياري)", level: 1, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 1.3", name: "تصميم المعلومات البصرية وإنتاجها (اختياري)", level: 1, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 1.4", name: "تكنولوجيا الوسائط المتعددة والفائقة (اختياري)", level: 1, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+
+      // LEVEL 1 - SEMESTER 2 (Spring)
+      { code: "EDU 1.3", name: "مدخل إلى العلوم النفسية", level: 1, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "EDU 1.4", name: "طرق تدريس عامة", level: 1, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "SP 1.3", name: "التوعية بميدان الأطفال ذوي الاحتياجات الخاصة", level: 1, sem: 2, credits: 1, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 1.4", name: "القياس النفسي", level: 1, sem: 2, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 1.6", name: "المتاحف والمعارض التفاعلية", level: 1, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 1.7", name: "نظم تشغيل الحاسبات والأجهزة الذكية", level: 1, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 1.2", track: "both" },
+      { code: "ET 1.8", name: "مقدمة في البرمجة", level: 1, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 1.2", track: "both" },
+      { code: "ET 1.9", name: "التصميم الجرافيكي", level: 1, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 1.5", track: "both" },
+      { code: "ET 1.10", name: "الإذاعة والتسجيلات الصوتية الرقمية", level: 1, sem: 2, credits: 3, passOnly: false, type: "major", prereq: "", track: "both" },
+
+      // LEVEL 2 - SEMESTER 1 (Fall)
+      { code: "UG 2.2", name: "اللغة العربية", level: 2, sem: 1, credits: 0, passOnly: true, type: "uni", prereq: "", track: "both" },
+      { code: "EDU 2.5", name: "علم نفس النمو", level: 2, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "EDU 2.6", name: "تاريخ التربية ونظام التعليم في مصر", level: 2, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "EDU 1.1", track: "both" },
+      { code: "EDU 2.7", name: "التدريس المصغر (تخصص)", level: 2, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "EDU 1.4", track: "both" },
+      { code: "SP 2.5", name: "تقييم أطفال ذوي الاحتياجات الخاصة", level: 2, sem: 1, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 2.6", name: "مهارات تواصل ذوي الاحتياجات الخاصة", level: 2, sem: 1, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 2.11", name: "التصميم التعليمي", level: 2, sem: 1, credits: 3, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 2.12", name: "شبكات الحاسبات وأمن المعلومات", level: 2, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "ET 1.7", track: "both" },
+      { code: "ET 2.13", name: "منظومة الحاسب الآلي", level: 2, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "ET 1.7", track: "both" },
+      { code: "ET 2.14", name: "التصوير الرقمي", level: 2, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ETE 2.5", name: "تطبيقات الحاسب الآلي في التعليم (اختياري)", level: 2, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 2.6", name: "إنتاج اللوحات التعليمية التفاعلية (اختياري)", level: 2, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 2.7", name: "تصميم البرمجيات التعليمية وإنتاجها (اختياري)", level: 2, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 2.8", name: "تطبيقات الجداول الإلكترونية (اختياري)", level: 2, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 2.9", name: "حزم البرامج الإحصائية (اختياري)", level: 2, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+
+      // LEVEL 2 - SEMESTER 2 (Spring)
+      { code: "EDU 2.8", name: "سيكولوجية ذوي الاحتياجات الخاصة", level: 2, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "EDU 2.9", name: "علم نفس تعليمي (نظريات تعلم)", level: 2, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "EDU 1.3", track: "both" },
+      { code: "SP 2.7", name: "الاضطرابات الانفعالية والسلوكية للأطفال ذوي الاحتياجات الخاصة", level: 2, sem: 2, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 2.8", name: "التربية الترويحية لذوي الاحتياجات الخاصة", level: 2, sem: 2, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 2.15", name: "البرمجة المتقدمة", level: 2, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 1.8", track: "both" },
+      { code: "ET 2.16", name: "معالجة الصور الرقمية", level: 2, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 2.14", track: "both" },
+      { code: "ET 2.17", name: "تكنولوجيا الأجهزة التعليمية وصيانتها", level: 2, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 2.18", name: "التنمية المهنية لإخصائي تكنولوجيا التعليم", level: 2, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+
+      // LEVEL 3 - SEMESTER 1 (Fall)
+      { code: "UG 3.3", name: "مهارات الإسعافات الأولية", level: 3, sem: 1, credits: 0, passOnly: true, type: "uni", prereq: "", track: "both" },
+      { code: "FT 3.1", name: "التدريب الميداني (1)", level: 3, sem: 1, credits: 2, passOnly: false, type: "field", prereq: "", track: "both" },
+      { code: "EDU 3.10", name: "تكنولوجيا تعليم الفئات الخاصة", level: 3, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "EDU 2.8", track: "both" },
+      { code: "EDU 3.11", name: "طرق واستراتيجيات التدريس في التخصص", level: 3, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "EDU 1.4", track: "both" },
+      { code: "EDU 3.12", name: "الأصول الاجتماعية والثقافية للتربية", level: 3, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "SP 3.9", name: "البرامج الفردية وعمل الفريق لذوي الاحتياجات الخاصة", level: 3, sem: 1, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 3.10", name: "اضطرابات التواصل لذوي الاحتياجات الخاصة", level: 3, sem: 1, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 3.19", name: "التعليم الإلكتروني", level: 3, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 3.20", name: "صيانة الحاسب الآلي", level: 3, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "ET 2.13", track: "both" },
+      { code: "ET 3.21", name: "الفيديو التعليمي", level: 3, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 3.22", name: "علوم المكتبات الرقمية 2", level: 3, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "ET 1.4", track: "both" },
+      { code: "ETE 3.10", name: "مراكز مصادر التعلم (اختياري)", level: 3, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 3.11", name: "قواعد البيانات ونظم إدارتها (اختياري)", level: 3, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 3.12", name: "تصميم المقررات الإلكترونية وإنتاجها (اختياري)", level: 3, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 3.13", name: "تحليل وتصميم نظم المعلومات (اختياري)", level: 3, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+
+      // LEVEL 3 - SEMESTER 2 (Spring)
+      { code: "FT 3.2", name: "التدريب الميداني (2)", level: 3, sem: 2, credits: 2, passOnly: false, type: "field", prereq: "FT 3.1", track: "both" },
+      { code: "EDU 3.13", name: "الأصول الفلسفية للتربية", level: 3, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "EDU 3.14", name: "الصحة النفسية والإرشاد النفسي", level: 3, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "EDU 2.5", track: "both" },
+      { code: "SP 3.11", name: "تشخيص ذوي الاحتياجات الخاصة", level: 3, sem: 2, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 3.12", name: "نظم رعاية المعوقين والموهوبين", level: 3, sem: 2, credits: 1, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 3.23", name: "تطوير مواقع الويب التعليمية", level: 3, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 3.19", track: "both" },
+      { code: "ET 3.24", name: "نظم التقويم الإلكتروني", level: 3, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 3.19", track: "both" },
+      { code: "ET 3.25", name: "إنتاج برامج الفيديو التعليمية", level: 3, sem: 2, credits: 3, passOnly: false, type: "major", prereq: "ET 3.21", track: "both" },
+      { code: "ET 3.26", name: "بيئات التعلم الإلكترونية", level: 3, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 3.19", track: "both" },
+      { code: "ETE 3.14", name: "تكنولوجيا التعليم من بعد (اختياري)", level: 3, sem: 2, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 3.15", name: "التحول الرقمي في المؤسسات التعليمية (اختياري)", level: 3, sem: 2, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+
+      // LEVEL 4 - SEMESTER 1 (Fall)
+      { code: "UG 4.4", name: "القضايا المجتمعية", level: 4, sem: 1, credits: 0, passOnly: true, type: "uni", prereq: "", track: "both" },
+      { code: "FT 4.3", name: "التدريب الميداني (3)", level: 4, sem: 1, credits: 2, passOnly: false, type: "field", prereq: "FT 3.2", track: "both" },
+      { code: "EDU 4.15", name: "التربية المقارنة والإدارة التعليمية", level: 4, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "EDU 4.16", name: "علم نفس تعليمي (قدرات عقلية)", level: 4, sem: 1, credits: 2, passOnly: false, type: "college", prereq: "EDU 2.9", track: "both" },
+      { code: "SP 4.13", name: "بناء وتعديل سلوك لذوي الاحتياجات الخاصة", level: 4, sem: 1, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 4.14", name: "الإرشاد النفسي لذوي الاحتياجات الخاصة", level: 4, sem: 1, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 4.27", name: "البرمجة باستخدام البرامج الجاهزة", level: 4, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 4.28", name: "الرسوم المتحركة التعليمية", level: 4, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 4.29", name: "الذكاء الاصطناعي", level: 4, sem: 1, credits: 3, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ET 4.30", name: "برمجة التطبيقات الذكية", level: 4, sem: 1, credits: 2, passOnly: false, type: "major", prereq: "", track: "both" },
+      { code: "ETE 4.16", name: "تصميم البرامج التدريبية وإنتاجها (اختياري)", level: 4, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 4.17", name: "تقنيات الكتاب المدرسي المعزز (اختياري)", level: 4, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 4.18", name: "الروبوت التعليمي (اختياري)", level: 4, sem: 1, credits: 2, passOnly: false, type: "elective", prereq: "ET 3.25", track: "both" },
+
+      // LEVEL 4 - SEMESTER 2 (Spring)
+      { code: "FT 4.4", name: "التدريب الميداني (4)", level: 4, sem: 2, credits: 2, passOnly: false, type: "field", prereq: "FT 4.3", track: "both" },
+      { code: "EDU 4.17", name: "تخطيط وتطوير وتقويم المناهج", level: 4, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "EDU 1.2", track: "both" },
+      { code: "EDU 4.18", name: "الجودة وتطبيقاتها في المؤسسات التعليمية", level: 4, sem: 2, credits: 2, passOnly: false, type: "college", prereq: "", track: "both" },
+      { code: "SP 4.15", name: "البرامج التأهيلية لذوي الاحتياجات الخاصة", level: 4, sem: 2, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "SP 4.16", name: "تنمية مواهب لذوي الاحتياجات الخاصة", level: 4, sem: 2, credits: 2, passOnly: false, type: "special", prereq: "", track: "special" },
+      { code: "ET 4.31", name: "نظم التعليم الذكية", level: 4, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 4.29", track: "both" },
+      { code: "ET 4.32", name: "النمذجة ثلاثية الأبعاد", level: 4, sem: 2, credits: 3, passOnly: false, type: "major", prereq: "ET 3.25", track: "both" },
+      { code: "ET 4.33", name: "تطوير الألعاب الإلكترونية التعليمية", level: 4, sem: 2, credits: 2, passOnly: false, type: "major", prereq: "ET 4.31", track: "both" },
+      { code: "P 4", name: "مشروع التخرج", level: 4, sem: 2, credits: 4, passOnly: false, type: "project", prereq: "ET 3.25", track: "both" },
+      { code: "ETE 4.19", name: "الواقع الافتراضي وتطبيقاته (اختياري)", level: 4, sem: 2, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 4.20", name: "مستحدثات تكنولوجيا التعليم (اختياري)", level: 4, sem: 2, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" },
+      { code: "ETE 4.21", name: "البيئة والتنمية المستدامة (اختياري)", level: 4, sem: 2, credits: 2, passOnly: false, type: "elective", prereq: "", track: "both" }
+    ];
+
+    // Grading Scale per Article 9 of the Guide
+    const GRADE_OPTIONS = [
+      { label: "A* (95 - 100%)", points: 4.0 },
+      { label: "A (90 - أقل من 95%)", points: 3.6 },
+      { label: "B* (85 - أقل من 90%)", points: 3.3 },
+      { label: "B (80 - أقل من 85%)", points: 3.0 },
+      { label: "C* (75 - أقل من 80%)", points: 2.7 },
+      { label: "C (70 - أقل من 75%)", points: 2.4 },
+      { label: "D* (65 - أقل من 70%)", points: 2.1 },
+      { label: "D (60 - أقل من 65%)", points: 1.8 },
+      { label: "F (راسب < 60%)", points: 0.0 }
+    ];
+
+    // Application State
+    let state = {
+      studentName: "",
+      track: "general", // 'general' (146) or 'special' (150)
+      currentLevel: 3,
+      currentSem: 1,
+      specialOnlyFilter: false,
+      calcOpen: false,
+      completedCodes: new Set(),
+      calcRows: []
+    };
+
+    function selectTrack(track) {
+      state.track = track;
+      document.getElementById("optGeneral").className = "track-option" + (track === "general" ? " active-general" : "");
+      document.getElementById("optSpecial").className = "track-option" + (track === "special" ? " active-special" : "");
+    }
+
+    function enterDashboard() {
+      const nameVal = document.getElementById("studentNameInput").value.trim();
+      const levelVal = parseInt(document.getElementById("studentLevelSelect").value, 10);
+      state.studentName = nameVal || "طالب تكنولوجيا التعليم";
+      state.currentLevel = levelVal;
+      state.currentSem = 1;
+
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("dashboardWrapper").style.display = "block";
+
+      // Update Top-left welcome message
+      document.getElementById("welcomeUserText").textContent = "أهلاً، " + state.studentName;
+
+      const topBadge = document.getElementById("topTrackBadge");
+      const specialBtn = document.getElementById("btnFilterSpecialOnly");
+
+      if (state.track === "special") {
+        topBadge.textContent = "تربية خاصة ETS (150 ساعة)";
+        topBadge.className = "track-badge-top special";
+        document.getElementById("kpiGradHours").textContent = "150 ساعة";
+        document.getElementById("kpiTrackSub").textContent = "برنامج إعداد أخصائي ذوي الاحتياجات الخاصة";
+        specialBtn.style.display = "inline-block";
+      } else {
+        topBadge.textContent = "برنامج عام ET (146 ساعة)";
+        topBadge.className = "track-badge-top general";
+        document.getElementById("kpiGradHours").textContent = "146 ساعة";
+        document.getElementById("kpiTrackSub").textContent = "البرنامج العام لتكنولوجيا التعليم";
+        specialBtn.style.display = "none";
+        state.specialOnlyFilter = false;
+      }
+
+      populateCatalogDatalist();
+      updateNavButtons();
+      renderCoursesTable();
+      updateProgressAndKpis();
+      loadCurrentTermIntoCalc();
+    }
+
+    function backToLogin() {
+      document.getElementById("dashboardWrapper").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+
+    function switchLevel(lvl) {
+      state.currentLevel = lvl;
+      if (state.calcOpen) {
+        state.calcOpen = false;
+        document.getElementById("calcView").style.display = "none";
+        document.getElementById("coursesView").style.display = "block";
+        document.getElementById("semesterControlsRow").style.display = "flex";
+        document.getElementById("btnOpenCalc").classList.remove("active-calc");
+      }
+      updateNavButtons();
+      renderCoursesTable();
+      updateProgressAndKpis();
+    }
+
+    function switchSemester(sem) {
+      state.currentSem = sem;
+      updateNavButtons();
+      renderCoursesTable();
+      updateProgressAndKpis();
+    }
+
+    function updateNavButtons() {
+      document.querySelectorAll("#levelTabs .level-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.level, 10) === state.currentLevel);
+      });
+      document.querySelectorAll(".sem-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.sem, 10) === state.currentSem);
+      });
+    }
+
+    function toggleSpecialOnly() {
+      state.specialOnlyFilter = !state.specialOnlyFilter;
+      document.getElementById("btnFilterSpecialOnly").classList.toggle("active", state.specialOnlyFilter);
+      renderCoursesTable();
+    }
+
+    function getFilteredTermCourses(lvl, sem) {
+      return COURSES_DB.filter(c => {
+        if (c.level !== lvl || c.sem !== sem) return false;
+        if (state.track === "general" && c.track === "special") return false;
+        return true;
+      });
+    }
+
+    function renderCoursesTable() {
+      const levelNames = { 1: "الأول", 2: "الثاني", 3: "الثالث", 4: "الرابع" };
+      const semNames = { 1: "الأول (الخريف)", 2: "الثاني (الربيع)" };
+      document.getElementById("coursesTableTitle").textContent =
+        `مقررات المستوى ${levelNames[state.currentLevel]} – الفصل الدراسي ${semNames[state.currentSem]}`;
+
+      const query = document.getElementById("courseSearchInput").value.trim().toLowerCase();
+      let courses = getFilteredTermCourses(state.currentLevel, state.currentSem);
+
+      if (state.specialOnlyFilter) {
+        courses = courses.filter(c => c.type === "special" || c.code === "EDU 2.8" || c.code === "EDU 3.10");
+      }
+
+      if (query) {
+        courses = courses.filter(c =>
+          c.code.toLowerCase().includes(query) || c.name.toLowerCase().includes(query)
+        );
+      }
+
+      const tbody = document.getElementById("coursesTableBody");
+      tbody.innerHTML = "";
+
+      courses.forEach(c => {
+        const isPassed = state.completedCodes.has(c.code);
+        const isSpecialCourse = c.type === "special";
+        const tr = document.createElement("tr");
+        if (isSpecialCourse) tr.className = "special-row";
+
+        let typeBadge = `<span class="badge badge-req">تخصص إجباري</span>`;
+        if (c.type === "elective") typeBadge = `<span class="badge badge-elec">اختياري</span>`;
+        else if (c.type === "uni") typeBadge = `<span class="badge badge-uni">متطلب جامعة</span>`;
+        else if (c.type === "college") typeBadge = `<span class="badge badge-req">متطلب كلية</span>`;
+        else if (c.type === "special") typeBadge = `<span class="badge badge-special">تربية خاصة (SP)</span>`;
+        else if (c.type === "field") typeBadge = `<span class="badge badge-req">تدريب ميداني</span>`;
+        else if (c.type === "project") typeBadge = `<span class="badge badge-special">مشروع تخرج</span>`;
+
+        // Color Signal Logic for Prerequisite & Completion
+        let signalHtml = "";
+        if (isPassed) {
+          signalHtml = `<span class="signal-pill signal-green"><span class="dot dot-green"></span> مجتاز بنجاح</span>`;
+        } else if (c.prereq) {
+          const prereqDone = state.completedCodes.has(c.prereq);
+          if (prereqDone) {
+            signalHtml = `<span class="signal-pill signal-green"><span class="dot dot-green"></span> متاح (المتطلب مستوفى)</span>`;
+          } else {
+            signalHtml = `<span class="signal-pill signal-red"><span class="dot dot-red"></span> مغلق (يتطلب ${c.prereq})</span>`;
+          }
+        } else {
+          signalHtml = `<span class="signal-pill signal-yellow"><span class="dot dot-yellow"></span> متاح للتسجيل</span>`;
+        }
+
+        const hoursText = c.passOnly ? "اجتياز (0)" : `${c.credits} ساعة`;
+
+        tr.innerHTML = `
+          <td><input type="checkbox" class="check-pass" ${isPassed ? "checked" : ""} onchange="toggleCoursePass('${c.code}')" /></td>
+          <td><strong>${c.code}</strong></td>
+          <td>${c.name}</td>
+          <td>${typeBadge}</td>
+          <td><strong>${hoursText}</strong></td>
+          <td>${c.prereq ? `<strong>${c.prereq}</strong>` : '<span style="color:#94a3b8;">لا يوجد</span>'}</td>
+          <td>${signalHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleCoursePass(code) {
+      if (state.completedCodes.has(code)) {
+        state.completedCodes.delete(code);
+      } else {
+        state.completedCodes.add(code);
+      }
+      renderCoursesTable();
+      updateProgressAndKpis();
+    }
+
+    function updateProgressAndKpis() {
+      const targetHours = state.track === "special" ? 150 : 146;
+      let earned = 0;
+      state.completedCodes.forEach(code => {
+        const found = COURSES_DB.find(c => c.code === code);
+        if (found && !found.passOnly) {
+          earned += found.credits;
+        }
+      });
+
+      const remaining = Math.max(0, targetHours - earned);
+      const pct = Math.min(100, Math.round((earned / targetHours) * 100));
+
+      document.getElementById("kpiCompletedHours").textContent = `${earned} ساعة`;
+      document.getElementById("kpiRemainingHours").textContent = `المتبقي للتخرج: ${remaining} ساعة`;
+      document.getElementById("progressPercentText").textContent = `${pct}% (${earned} / ${targetHours} ساعة)`;
+      document.getElementById("overallProgressFill").style.width = `${pct}%`;
+
+      // Term Hours (Required + 2 electives max estimate or official plan hours)
+      const planHoursMap = {
+        general: { "1-1": 18, "1-2": 17, "2-1": 19, "2-2": 17, "3-1": 20, "3-2": 18, "4-1": 19, "4-2": 19 },
+        special: { "1-1": 18, "1-2": 19, "2-1": 19, "2-2": 17, "3-1": 20, "3-2": 19, "4-1": 20, "4-2": 20 }
+      };
+      const semHrs = planHoursMap[state.track][`${state.currentLevel}-${state.currentSem}`] || 18;
+      document.getElementById("kpiSemHours").textContent = `${semHrs} ساعة`;
+    }
+
+    // Toggle Calculator View
+    function toggleCalcView() {
+      state.calcOpen = !state.calcOpen;
+      document.getElementById("coursesView").style.display = state.calcOpen ? "none" : "block";
+      document.getElementById("calcView").style.display = state.calcOpen ? "block" : "none";
+      document.getElementById("semesterControlsRow").style.display = state.calcOpen ? "none" : "flex";
+      document.getElementById("btnOpenCalc").classList.toggle("active-calc", state.calcOpen);
+    }
+
+    function populateCatalogDatalist() {
+      const dl = document.getElementById("catalogDatalist");
+      dl.innerHTML = "";
+      COURSES_DB.forEach(c => {
+        if (state.track === "general" && c.track === "special") return;
+        const opt = document.createElement("option");
+        opt.value = `${c.code} - ${c.name}`;
+        dl.appendChild(opt);
+      });
+    }
+
+    function loadCurrentTermIntoCalc() {
+      const termCourses = getFilteredTermCourses(state.currentLevel, state.currentSem);
+      state.calcRows = termCourses.map((c, idx) => ({
+        id: Date.now() + idx,
+        level: c.level,
+        code: c.code,
+        name: c.name,
+        credits: c.credits,
+        passOnly: c.passOnly,
+        isCarryover: false,
+        gradeIdx: 1 // Default A
+      }));
+      renderCalcTable();
+    }
+
+    function clearCalcRows() {
+      state.calcRows = [];
+      renderCalcTable();
+    }
+
+    function addCourseFromCatalog() {
+      const input = document.getElementById("catalogSearchInput");
+      const val = input.value.trim();
+      const isCarryover = document.getElementById("isCarryoverSelect").value === "carryover";
+      if (!val) return;
+
+      const match = COURSES_DB.find(c =>
+        `${c.code} - ${c.name}`.toLowerCase() === val.toLowerCase() ||
+        c.code.toLowerCase() === val.toLowerCase() ||
+        c.name.toLowerCase().includes(val.toLowerCase())
+      );
+
+      if (match) {
+        state.calcRows.push({
+          id: Date.now(),
+          level: match.level,
+          code: match.code,
+          name: match.name,
+          credits: match.credits,
+          passOnly: match.passOnly,
+          isCarryover: isCarryover || (match.level < state.currentLevel),
+          gradeIdx: 1
+        });
+      } else {
+        state.calcRows.push({
+          id: Date.now(),
+          level: isCarryover ? Math.max(1, state.currentLevel - 1) : state.currentLevel,
+          code: "مقرر",
+          name: val,
+          credits: 2,
+          passOnly: false,
+          isCarryover: isCarryover,
+          gradeIdx: 1
+        });
+      }
+
+      input.value = "";
+      renderCalcTable();
+    }
+
+    function addCustomEmptyRow() {
+      const isCarryover = document.getElementById("isCarryoverSelect").value === "carryover";
+      state.calcRows.push({
+        id: Date.now(),
+        level: isCarryover ? Math.max(1, state.currentLevel - 1) : state.currentLevel,
+        code: "مقرر إضافي",
+        name: "مقرر جديد",
+        credits: 2,
+        passOnly: false,
+        isCarryover: isCarryover,
+        gradeIdx: 1
+      });
+      renderCalcTable();
+    }
+
+    function removeCalcRow(id) {
+      state.calcRows = state.calcRows.filter(r => r.id !== id);
+      renderCalcTable();
+    }
+
+    function updateCalcRow(id, field, value) {
+      const row = state.calcRows.find(r => r.id === id);
+      if (!row) return;
+      if (field === "credits") row.credits = Math.max(0, parseInt(value, 10) || 0);
+      else if (field === "gradeIdx") row.gradeIdx = parseInt(value, 10);
+      else if (field === "level") row.level = parseInt(value, 10);
+      else if (field === "name") row.name = value;
+      renderCalcTable();
+    }
+
+    function getSignalBadgeHtml(gpa) {
+      if (gpa >= 3.1) {
+        return `<span class="signal-pill signal-green"><span class="dot dot-green"></span> إشارة خضراء: متفوق (مرتبة الشرف)</span>`;
+      } else if (gpa >= 2.0) {
+        return `<span class="signal-pill signal-green"><span class="dot dot-green"></span> إشارة خضراء: وضع أكاديمي آمن</span>`;
+      } else if (gpa >= 1.6) {
+        return `<span class="signal-pill signal-yellow"><span class="dot dot-yellow"></span> إشارة صفراء: تنبيه مراقبة أكاديمية (&lt; 2.0)</span>`;
+      } else {
+        return `<span class="signal-pill signal-red"><span class="dot dot-red"></span> إشارة حمراء: خطر أكاديمي شديد (&lt; 1.6)</span>`;
+      }
+    }
+
+    function renderCalcTable() {
+      const tbody = document.getElementById("calcTableBody");
+      tbody.innerHTML = "";
+
+      let totalCredits = 0;
+      let totalQualityPoints = 0;
+
+      // Per-level accumulators
+      const levelStats = {
+        1: { hrs: 0, pts: 0 },
+        2: { hrs: 0, pts: 0 },
+        3: { hrs: 0, pts: 0 },
+        4: { hrs: 0, pts: 0 }
+      };
+
+      state.calcRows.forEach(row => {
+        const tr = document.createElement("tr");
+        if (row.isCarryover) {
+          tr.style.backgroundColor = "#fffbeb";
+        }
+
+        const gradeObj = GRADE_OPTIONS[row.gradeIdx] || GRADE_OPTIONS[0];
+        const qPoints = row.passOnly ? 0 : (row.credits * gradeObj.points);
+
+        if (!row.passOnly && row.credits > 0) {
+          totalCredits += row.credits;
+          totalQualityPoints += qPoints;
+          if (levelStats[row.level]) {
+            levelStats[row.level].hrs += row.credits;
+            levelStats[row.level].pts += qPoints;
+          }
+        }
+
+        const statusBadge = row.passOnly
+          ? `<span class="badge badge-uni">اجتياز (بدون ساعات)</span>`
+          : row.isCarryover
+            ? `<span class="signal-pill signal-yellow"><span class="dot dot-yellow"></span> مادة باقي (مستوى ${row.level})</span>`
+            : `<span class="badge badge-req">مقرر أساسي</span>`;
+
+        const gradeSelectHtml = row.passOnly
+          ? `<span style="color:var(--green-signal); font-weight:700;">ناجح / اجتياز</span>`
+          : `<select class="form-control" style="padding:6px 8px; font-size:0.84rem;" onchange="updateCalcRow(${row.id}, 'gradeIdx', this.value)">
+              ${GRADE_OPTIONS.map((g, i) => `<option value="${i}" ${i === row.gradeIdx ? "selected" : ""}>${g.label}</option>`).join("")}
+            </select>`;
+
+        tr.innerHTML = `
+          <td>
+            <select class="form-control" style="padding:5px; font-size:0.82rem; width:85px;" onchange="updateCalcRow(${row.id}, 'level', this.value)">
+              <option value="1" ${row.level === 1 ? "selected" : ""}>أولى</option>
+              <option value="2" ${row.level === 2 ? "selected" : ""}>تانية</option>
+              <option value="3" ${row.level === 3 ? "selected" : ""}>تالتة</option>
+              <option value="4" ${row.level === 4 ? "selected" : ""}>رابعة</option>
+            </select>
+          </td>
+          <td><strong>${row.code}</strong> - ${row.name}</td>
+          <td>${statusBadge}</td>
+          <td>
+            ${row.passOnly
+              ? "<strong>0</strong>"
+              : `<input type="number" min="1" max="6" value="${row.credits}" class="form-control" style="width:65px; padding:5px; text-align:center;" onchange="updateCalcRow(${row.id}, 'credits', this.value)" />`
+            }
+          </td>
+          <td>${gradeSelectHtml}</td>
+          <td><strong>${row.passOnly ? "-" : gradeObj.points.toFixed(2)}</strong></td>
+          <td><strong style="color:var(--blue-primary);">${row.passOnly ? "اجتياز" : qPoints.toFixed(2)}</strong></td>
+          <td><button class="btn-danger-sm" onclick="removeCalcRow(${row.id})">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const semGpa = totalCredits > 0 ? (totalQualityPoints / totalCredits) : 0;
+      document.getElementById("calcTotalCredits").textContent = totalCredits;
+      document.getElementById("calcTotalPoints").textContent = totalQualityPoints.toFixed(2);
+      document.getElementById("calcSemGpaValue").textContent = semGpa.toFixed(2);
+      document.getElementById("calcGpaSignalBadge").innerHTML = totalCredits > 0 ? getSignalBadgeHtml(semGpa) : "";
+
+      // Update Top KPI Signal Status
+      if (totalCredits > 0) {
+        document.getElementById("kpiSignalStatus").innerHTML = getSignalBadgeHtml(semGpa);
+      }
+
+      // Update Per-Level GPA Cards
+      for (let lvl = 1; lvl <= 4; lvl++) {
+        const st = levelStats[lvl];
+        const elVal = document.getElementById(`gpaLevel${lvl}`);
+        const elHrs = document.getElementById(`hrsLevel${lvl}`);
+        if (st.hrs > 0) {
+          elVal.textContent = (st.pts / st.hrs).toFixed(2);
+          elHrs.textContent = `${st.hrs} ساعة معتمدة`;
+        } else {
+          elVal.textContent = "--";
+          elHrs.textContent = "لا توجد مقررات";
+        }
+      }
+    }
+
+    function fillCurrentGpaIntoTerm2() {
+      const gpa = parseFloat(document.getElementById("calcSemGpaValue").textContent) || 0;
+      const hrs = parseInt(document.getElementById("calcTotalCredits").textContent, 10) || 0;
+      document.getElementById("t2GpaInput").value = gpa.toFixed(2);
+      document.getElementById("t2HrsInput").value = hrs;
+      calculateAnnualCgpa();
+    }
+
+    function calculateAnnualCgpa() {
+      const g1 = parseFloat(document.getElementById("t1GpaInput").value) || 0;
+      const h1 = parseFloat(document.getElementById("t1HrsInput").value) || 0;
+      const g2 = parseFloat(document.getElementById("t2GpaInput").value) || 0;
+      const h2 = parseFloat(document.getElementById("t2HrsInput").value) || 0;
+
+      const totalHrs = h1 + h2;
+      const cgpa = totalHrs > 0 ? (((g1 * h1) + (g2 * h2)) / totalHrs) : 0;
+
+      document.getElementById("annualTotalHrs").textContent = totalHrs;
+      document.getElementById("annualCgpaResult").textContent = cgpa.toFixed(2);
+      document.getElementById("annualSignalBadge").innerHTML = totalHrs > 0 ? getSignalBadgeHtml(cgpa) : "";
+    }
+  </script>
+</body>
+</html>
